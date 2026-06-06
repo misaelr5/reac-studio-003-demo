@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
-import { AmbientBackground } from "@/components/portfolio/AmbientBackground";
-import { AppMotion } from "@/components/portfolio/AppMotion";
-import { Footer } from "@/components/portfolio/Footer";
-import { Navbar } from "@/components/portfolio/Navbar";
 import { baseMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -33,7 +29,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ff5a1f"
+  themeColor: "#050505"
 };
 
 export default function RootLayout({
@@ -51,20 +47,19 @@ export default function RootLayout({
     areaServed: "Argentina",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Córdoba",
       addressCountry: "AR"
     },
     email: siteConfig.email,
     contactPoint: [
       {
         "@type": "ContactPoint",
-        contactType: "customer support",
+        contactType: "sales",
         telephone: `+${siteConfig.whatsapp}`,
         areaServed: "AR",
         availableLanguage: ["es"]
       }
     ],
-    sameAs: [siteConfig.social.github, siteConfig.social.linkedin, siteConfig.social.instagram]
+    sameAs: [siteConfig.social.instagram]
   };
 
   const websiteLd = {
@@ -83,15 +78,13 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "OfferCatalog",
     "@id": `${siteConfig.url}#services`,
-    name: "Servicios ISRA",
-    url: `${siteConfig.url}/services`,
+    name: "Servicios Reac Studio",
+    url: siteConfig.url,
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Landing Page", description: "Página orientada a conversión y captación de consultas." } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Sitio Web Profesional", description: "Sitio web institucional escalable y optimizado." } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tienda Online / E-commerce", description: "Implementación de tiendas con foco comercial y operación." } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Módulos Personalizados", description: "Desarrollo de funcionalidades e integraciones a medida." } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Optimización y Rediseño Web", description: "Mejora de rendimiento, UX y conversión en webs existentes." } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mantenimiento y Soporte Web", description: "Soporte técnico continuo, actualización y monitoreo." } }
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desarrollo web", description: "Landings, sitios, tiendas online y sistemas personalizados orientados a conversion." } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Marketing digital", description: "Campanas, estrategia y contenido comercial para atraer mejores oportunidades." } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Automatizaciones e IA", description: "Flujos, asistentes y sistemas para responder mas rapido y ordenar procesos." } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "CRM y medicion", description: "Dashboards, seguimiento comercial y metricas para tomar mejores decisiones." } }
     ]
   };
 
@@ -101,11 +94,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Saltar al contenido
         </a>
-        <AppMotion />
-        <AmbientBackground />
-        <Navbar />
         {children}
-        <Footer />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

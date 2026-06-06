@@ -1,14 +1,13 @@
-import { HomePageClient } from "@/components/portfolio/HomePageClient";
+import { ReacLanding } from "@/components/reac/ReacLanding";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Desarrollo web y soluciones digitales",
+  title: "Marketing, tecnologia y automatizacion para negocios",
   description:
-    "ISRA diseña y desarrolla sitios web, e-commerce, sistemas internos e integraciones a medida en Córdoba, Argentina. Cotizá tu proyecto.",
+    "Reac Studio crea sistemas digitales con web, campanas, automatizacion, inteligencia artificial y datos para negocios que quieren vender mejor.",
   path: "/"
 });
 
 export default function Home() {
-  return <HomePageClient />;
+  return <ReacLanding />;
 }
-

@@ -8,19 +8,20 @@ export const baseMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteConfig.name,
   title: {
-    default: `${siteConfig.name} | Desarrollo web y soluciones digitales`,
+    default: `${siteConfig.name} | Marketing, tecnologia y automatizacion`,
     template: `%s | ${siteConfig.name}`
   },
   description: siteConfig.description,
   keywords: [
+    "marketing digital",
+    "automatizacion",
+    "inteligencia artificial",
     "desarrollo web",
-    "apps web",
-    "e-commerce",
-    "WordPress",
-    "Next.js",
-    "Córdoba",
+    "landing pages",
+    "CRM",
+    "medicion",
     "Argentina",
-    "ISRA"
+    "Reac Studio"
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -35,13 +36,13 @@ export const baseMetadata: Metadata = {
     locale: "es_AR",
     url: siteUrl,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Desarrollo web y soluciones digitales`,
+    title: `${siteConfig.name} | Marketing, tecnologia y automatizacion`,
     description: siteConfig.description,
     images: [{ url: ogImage, width: 1200, height: 630, alt: siteConfig.name }]
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Desarrollo web y soluciones digitales`,
+    title: `${siteConfig.name} | Marketing, tecnologia y automatizacion`,
     description: siteConfig.description,
     images: [ogImage]
   },
@@ -71,6 +72,7 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   const url = `${siteUrl}${path}`;
+
   return {
     title,
     description,
@@ -92,4 +94,3 @@ export function pageMetadata({
     }
   };
 }
-
